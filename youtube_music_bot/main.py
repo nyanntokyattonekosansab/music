@@ -65,7 +65,10 @@ async def run() -> None:
     async def on_ready():
         log.info("Control bot ready: %s (%s)", control_bot.user, control_bot.user.id)
         log.info("登録されているコマンド: %s",[command.name for command in control_bot.tree.get_commands()])
-        await control_bot.tree.sync()
+        # 試験用サーバーにコマンドを同期
+        test_guild = discord.Object(id=1521047157115846746)
+        control_bot.tree.copy_global_to(guild=test_guild)
+        synced = await control_bot.tree.sync(guild=test_guild)
         log.info("Slash commands synced")
 
     for index, player_bot in enumerate(player_bots, start=1):
