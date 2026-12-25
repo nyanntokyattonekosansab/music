@@ -1,5 +1,6 @@
 from __future__ import annotations
-
+import tempfile
+from contextlib import contextmanager
 import asyncio
 import logging
 import os
@@ -17,6 +18,9 @@ MAX_QUEUE_ITEMS = int(os.getenv("MAX_QUEUE_ITEMS", "500"))
 AUDIO_BITRATE = int(os.getenv("AUDIO_BITRATE", "256"))
 IDLE_DISCONNECT_SECONDS = int(os.getenv("IDLE_DISCONNECT_SECONDS", "300"))
 
+YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "").strip()
+
+
 YDL_OPTIONS = {
     "format": "bestaudio/best",
     "quiet": True,
@@ -26,8 +30,26 @@ YDL_OPTIONS = {
     "playlistend": MAX_PLAYLIST_ITEMS,
     "js_runtimes": {"node": {}},
 }
+@contextmanager
+def youtube_ydl_options(base_options):
+    options = dict(base_options)
+    cookies = YOUTUBE_COOKIES
+    cookie_path = None
 
-
+    try:
+        if cookies:
+            with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",suffix=".txt",delete=False) as f:
+                f.write(cookies)
+                cookie_path = f.name
+            options["cookiefile"] = cookie_path
+        yield options
+    finally:
+        if cookie_path:
+            try:
+                os.remove(cookie_path)
+            except OSError:
+                pass
+    
 @dataclass
 class Track:
     title: str
@@ -65,8 +87,9 @@ class MusicManager:
     @staticmethod
     async def _extract(url: str) -> list[Track]:
         def work() -> list[Track]:
-            with yt_dlp.YoutubeDL(YDL_OPTIONS) as ydl:
-                info = ydl.extract_info(url, download=False)
+            with youtube_ydl_options(YDL_OPTIONS) as options:
+                with yt_dlp.YoutubeDL(options) as ydl:
+                    info = ydl.extract_info(url, download=False)
             if info is None:
                 raise ValueError("YouTubeから動画情報を取得できませんでした")
             entries = info.get("entries")
@@ -190,8 +213,9 @@ class MusicManager:
                 "noplaylist": True,
                 "js_runtimes": {"node": {}},
             }
-            with yt_dlp.YoutubeDL(opts) as ydl:
-                info = ydl.extract_info(webpage_url, download=False)
+            with youtube_ydl_options(opts) as options:
+                with yt_dlp.YoutubeDL(options) as ydl:
+                    info = ydl.extract_info(webpage_url, download=False)
             if info is None:
                 raise RuntimeError("音声ストリームを取得できませんでした")
             return info["url"]
