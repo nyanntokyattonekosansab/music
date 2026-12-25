@@ -13,7 +13,7 @@ import yt_dlp
 log = logging.getLogger(__name__)
 
 MAX_PLAYLIST_ITEMS = int(os.getenv("MAX_PLAYLIST_ITEMS", "50"))
-MAX_QUEUE_ITEMS = int(os.getenv("MAX_QUEUE_ITEMS", "100"))
+MAX_QUEUE_ITEMS = int(os.getenv("MAX_QUEUE_ITEMS", "500"))
 AUDIO_BITRATE = int(os.getenv("AUDIO_BITRATE", "256"))
 IDLE_DISCONNECT_SECONDS = int(os.getenv("IDLE_DISCONNECT_SECONDS", "300"))
 
