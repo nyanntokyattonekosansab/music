@@ -64,6 +64,7 @@ async def run() -> None:
     @control_bot.event
     async def on_ready():
         log.info("Control bot ready: %s (%s)", control_bot.user, control_bot.user.id)
+        log.info("登録されているコマンド: %s",[command.name for command in control_bot.tree.get_commands()])
         await control_bot.tree.sync()
         log.info("Slash commands synced")
 
