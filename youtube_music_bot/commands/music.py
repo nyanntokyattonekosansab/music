@@ -113,8 +113,3 @@ def register_commands(bot: commands.Bot, manager: MusicManager) -> None:
             await interaction.response.send_message("退出しました。" if ok else "再生セッションがありません。", ephemeral=True)
         except Exception as exc:
             await interaction.response.send_message(str(exc), ephemeral=True)
-
-    @bot.event
-    async def on_ready():
-        await bot.tree.sync()
-        print(f"Slash commands synced: {bot.user}")
