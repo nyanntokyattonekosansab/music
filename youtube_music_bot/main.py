@@ -66,9 +66,9 @@ async def run() -> None:
         log.info("Control bot ready: %s (%s)", control_bot.user, control_bot.user.id)
 
     for index, player_bot in enumerate(player_bots, start=1):
-        async def player_ready(bot=player_bot, number=index):
-            log.info("Player bot %s ready: %s (%s)", number, bot.user, bot.user.id)
-        player_bot.event(player_ready)(player_ready)
+        async def on_ready(bot=player_bot, number=index):
+            log.info("Player bot %s ready: %s (%s)",number,bot.user,bot.user.id)
+        player_bot.event(on_ready)
 
     start_web_server()
     tasks = [
