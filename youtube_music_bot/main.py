@@ -64,6 +64,8 @@ async def run() -> None:
     @control_bot.event
     async def on_ready():
         log.info("Control bot ready: %s (%s)", control_bot.user, control_bot.user.id)
+        await control_bot.tree.sync()
+        log.info("Slash commands synced")
 
     for index, player_bot in enumerate(player_bots, start=1):
         async def on_ready(bot=player_bot, number=index):
