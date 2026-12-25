@@ -1,0 +1,4 @@
+discord.py[voice]>=2.4.0,<3.0
+Flask>=3.0,<4.0
+waitress>=3.0,<4.0
+yt-dlp[default]

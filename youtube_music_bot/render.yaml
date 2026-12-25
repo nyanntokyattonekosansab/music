@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: youtube-music-bot
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: CONTROL_BOT_TOKEN
+        sync: false
+      - key: PLAYER_BOT_TOKENS
+        sync: false
+      - key: MAX_PLAYLIST_ITEMS
+        value: "50"
+      - key: MAX_QUEUE_ITEMS
+        value: "100"
+      - key: AUDIO_BITRATE
+        value: "256"
+      - key: IDLE_DISCONNECT_SECONDS
+        value: "300"
+      - key: LOG_LEVEL
+        value: INFO
