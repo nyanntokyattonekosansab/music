@@ -69,7 +69,7 @@ async def run() -> None:
         test_guild = discord.Object(id=1521047157115846746)
         control_bot.tree.copy_global_to(guild=test_guild)
         synced = await control_bot.tree.sync(guild=test_guild)
-        log.info("Slash commands synced")
+        log.info("Guild slash commands synced: %s",[command.name for command in synced])
 
     for index, player_bot in enumerate(player_bots, start=1):
         async def on_ready(bot=player_bot, number=index):
