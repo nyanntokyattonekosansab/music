@@ -17,6 +17,12 @@ logging.basicConfig(
 log = logging.getLogger("youtube_music_bot")
 
 
+
+cookies = os.getenv("YOUTUBE_COOKIES", "").strip()
+logging.basicConfig(level=logging.INFO)
+logging.info("YouTube Cookie設定: %s","あり" if cookies else "なし")
+logging.info("YouTube Cookie行数: %s",len([line for line in cookies.splitlines()if line.strip() and not line.startswith("#")]))
+
 def env_required(name: str) -> str:
     value = os.getenv(name, "").strip()
     if not value:
