@@ -29,7 +29,7 @@ YDL_OPTIONS = {
     "noplaylist": False,
     "extract_flat": "in_playlist",
     "playlistend": MAX_PLAYLIST_ITEMS,
-    "js_runtimes": {"node": {}},
+    "js_runtimes": {"deno": {}},
 }
 @contextmanager
 def youtube_ydl_options(base_options):
@@ -213,7 +213,7 @@ class MusicManager:
                 "no_warnings": False,
                 "verbose": True,
                 "noplaylist": True,
-                "js_runtimes": {"node": {}},
+                "js_runtimes": {"deno": {}},
             }
             with youtube_ydl_options(opts) as options:
                 with yt_dlp.YoutubeDL(options) as ydl:
