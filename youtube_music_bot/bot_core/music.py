@@ -29,6 +29,8 @@ YDL_OPTIONS = {
     "extract_flat": "in_playlist",
     "playlistend": MAX_PLAYLIST_ITEMS,
     "js_runtimes": {"node": {}},
+    "extractor_args": {
+    "youtube": {"webpage_client": ["web_safari"]}},
 }
 @contextmanager
 def youtube_ydl_options(base_options):
