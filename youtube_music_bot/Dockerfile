@@ -11,7 +11,8 @@ RUN curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir -U --pre "yt-dlp[default]"
+    && pip install --no-cache-dir -U --pre "yt-dlp[default]" \
+    && pip install --no-cache-dir -U bgutil-ytdlp-pot-provider
 
 COPY . .
 RUN python -m yt_dlp --version \
