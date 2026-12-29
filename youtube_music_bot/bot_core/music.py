@@ -21,16 +21,41 @@ IDLE_DISCONNECT_SECONDS = int(os.getenv("IDLE_DISCONNECT_SECONDS", "300"))
 YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "").strip()
 
 
-YDL_OPTIONS = {
+
+# ----------------------------------------------------
+# yt-dlp 共通設定
+# ----------------------------------------------------
+
+PO_TOKEN_SERVER_HOME = "/root/bgutil-ytdlp-pot-provider/server"
+
+YDL_BASE_OPTIONS = {
     "format": "bestaudio/best",
-    "quiet": False,
+    "quiet": True,
     "no_warnings": False,
-    "verbose": True,
+    "verbose": False,
+    # JavaScript実行環境
+    "js_runtimes": {"deno": {}},
+    # PO Token Provider
+    "extractor_args": {"youtubepot-bgutilscript": {"server_home": [PO_TOKEN_SERVER_HOME]}},
+    # YouTubeへのアクセス制御
+    "socket_timeout": 20,
+    "retries": 1,
+    "extractor_retries": 1,
+    "sleep_interval_requests": 1,
+}
+
+# ----------------------------------------------------
+# 動画・再生リスト取得設定
+# ----------------------------------------------------
+
+YDL_OPTIONS = {
+    **YDL_BASE_OPTIONS,
     "noplaylist": False,
     "extract_flat": "in_playlist",
     "playlistend": MAX_PLAYLIST_ITEMS,
-    "js_runtimes": {"deno": {}},
 }
+
+
 @contextmanager
 def youtube_ydl_options(base_options):
     options = dict(base_options)
@@ -204,23 +229,20 @@ class MusicManager:
             log.exception("Could not start track: %s", track.title)
             asyncio.create_task(self._play_next(key))
 
+    
     @staticmethod
     async def _get_stream_url(webpage_url: str) -> str:
         def work() -> str:
-            opts = {
-                "format": "bestaudio/best",
-                "quiet": False,
-                "no_warnings": False,
-                "verbose": True,
-                "noplaylist": True,
-                "js_runtimes": {"deno": {}},
-            }
+            opts = {**YDL_BASE_OPTIONS,"noplaylist": True,}
             with youtube_ydl_options(opts) as options:
                 with yt_dlp.YoutubeDL(options) as ydl:
-                    info = ydl.extract_info(webpage_url, download=False)
-            if info is None:
-                raise RuntimeError("音声ストリームを取得できませんでした")
-            return info["url"]
+                    info = ydl.extract_info(webpage_url,download=False)
+            if not info:
+                raise RuntimeError("YouTubeから音声情報を取得できませんでした")
+            stream_url = info.get("url")
+            if not stream_url:
+                raise RuntimeError("音声ストリームURLが見つかりませんでした")
+            return stream_url
         return await asyncio.to_thread(work)
 
     async def _idle_disconnect(self, key: tuple[int, int]) -> None:
