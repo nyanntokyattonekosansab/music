@@ -19,6 +19,8 @@ AUDIO_BITRATE = int(os.getenv("AUDIO_BITRATE", "256"))
 IDLE_DISCONNECT_SECONDS = int(os.getenv("IDLE_DISCONNECT_SECONDS", "300"))
 
 YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "").strip()
+logging.info("YouTube Cookie設定: %s", "あり" if YOUTUBE_COOKIES else "なし")
+logging.info("YouTube Cookie行数: %s", len([line for line in YOUTUBE_COOKIES.splitlines() if line.strip() and not line.startswith("#")]))
 
 
 YDL_OPTIONS = {
