@@ -14,5 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && pip install --no-cache-dir -U --pre "yt-dlp[default]"
 
 COPY . .
-RUN python -m yt_dlp --version
+RUN python -m yt_dlp --version \
+    && deno --version
 CMD ["python", "main.py"]
