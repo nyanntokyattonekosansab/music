@@ -23,8 +23,9 @@ YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "").strip()
 
 YDL_OPTIONS = {
     "format": "bestaudio/best",
-    "quiet": True,
-    "no_warnings": True,
+    "quiet": False,
+    "no_warnings": False,
+    "verbose": True,
     "noplaylist": False,
     "extract_flat": "in_playlist",
     "playlistend": MAX_PLAYLIST_ITEMS,
@@ -208,8 +209,9 @@ class MusicManager:
         def work() -> str:
             opts = {
                 "format": "bestaudio/best",
-                "quiet": True,
-                "no_warnings": True,
+                "quiet": False,
+                "no_warnings": False,
+                "verbose": True,
                 "noplaylist": True,
                 "js_runtimes": {"node": {}},
             }
